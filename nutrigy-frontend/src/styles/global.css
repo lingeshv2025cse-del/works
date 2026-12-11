@@ -1,0 +1,293 @@
+@import "./tokens.css";
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  font-family: var(--ng-font-sans);
+  color: var(--ng-slate-900);
+  background: var(--ng-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+.ng-display {
+  font-family: var(--ng-font-display);
+  letter-spacing: -0.02em;
+}
+
+.ng-mono {
+  font-family: var(--ng-font-mono);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c7dcd1;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #9ec4b0;
+}
+
+/* Keyframes */
+@keyframes ngFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ngFloat {
+  0%,
+  100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-10px) scale(1.03);
+  }
+}
+
+@keyframes ngPulseGlow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.35);
+  }
+  50% {
+    box-shadow: 0 0 0 10px rgba(16, 185, 129, 0);
+  }
+}
+
+.ng-animate-up {
+  animation: ngFadeUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Auth Split Shell */
+.ng-auth-page {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  background: radial-gradient(circle at 12% 18%, #e4f7ee 0%, #f4f9f6 48%, #edf5f1 100%);
+}
+
+.ng-auth-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 48px 52px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: linear-gradient(155deg, var(--ng-obsidian) 0%, var(--ng-obsidian-2) 55%, #0e4031 100%);
+  color: #f8fafc;
+}
+
+.ng-auth-orb {
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(42px);
+  pointer-events: none;
+  animation: ngFloat 8s ease-in-out infinite;
+}
+
+.ng-auth-orb--one {
+  width: 340px;
+  height: 340px;
+  top: -80px;
+  right: -70px;
+  background: rgba(16, 185, 129, 0.28);
+}
+
+.ng-auth-orb--two {
+  width: 280px;
+  height: 280px;
+  bottom: -60px;
+  left: -40px;
+  background: rgba(245, 158, 11, 0.16);
+  animation-delay: -3.5s;
+}
+
+.ng-brand-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  position: relative;
+  z-index: 2;
+}
+
+.ng-brand-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: #fff;
+  font-size: 20px;
+  font-weight: 800;
+  box-shadow: var(--ng-shadow-emerald);
+}
+
+.ng-brand-title {
+  font-family: var(--ng-font-display);
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.ng-auth-hero-copy {
+  position: relative;
+  z-index: 2;
+  max-width: 500px;
+}
+
+.ng-auth-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.16);
+  border: 1px solid rgba(16, 185, 129, 0.34);
+  color: #6ee7b7;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+.ng-auth-hero-title {
+  font-size: clamp(32px, 3.6vw, 46px);
+  line-height: 1.12;
+  font-weight: 800;
+  margin: 0 0 18px;
+  color: #ffffff;
+}
+
+.ng-auth-hero-title span {
+  background: linear-gradient(90deg, #34d399, #a7f3d0);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.ng-auth-hero-sub {
+  font-size: 15.5px;
+  line-height: 1.65;
+  color: rgba(226, 232, 240, 0.82);
+  margin: 0 0 28px;
+}
+
+.ng-auth-feature-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.ng-auth-feature-card {
+  padding: 16px;
+  border-radius: var(--ng-radius-md);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(12px);
+}
+
+.ng-auth-feature-card h4 {
+  margin: 0 0 4px;
+  font-size: 14px;
+  color: #ffffff;
+}
+
+.ng-auth-feature-card p {
+  margin: 0;
+  font-size: 12.5px;
+  color: rgba(226, 232, 240, 0.72);
+  line-height: 1.45;
+}
+
+.ng-auth-panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 36px 28px;
+}
+
+.ng-auth-card {
+  width: 100%;
+  max-width: 480px;
+  background: var(--ng-surface-glass);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(203, 224, 213, 0.85);
+  border-radius: var(--ng-radius-xl);
+  padding: 36px 34px;
+  box-shadow: var(--ng-shadow-lg);
+}
+
+.ng-auth-card--wide {
+  max-width: 560px;
+}
+
+.ng-btn-primary {
+  background: linear-gradient(135deg, var(--ng-primary-bright) 0%, var(--ng-primary) 100%) !important;
+  border: none !important;
+  box-shadow: var(--ng-shadow-emerald) !important;
+  font-weight: 600 !important;
+  transition: transform 0.18s ease, box-shadow 0.18s ease !important;
+}
+
+.ng-btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 16px 32px -8px rgba(5, 150, 105, 0.45) !important;
+}
+
+/* Ant Design Polishing */
+.ant-card {
+  border-radius: var(--ng-radius-lg) !important;
+  border-color: var(--ng-border) !important;
+  box-shadow: var(--ng-shadow-sm);
+}
+
+.ant-btn {
+  border-radius: var(--ng-radius-sm) !important;
+}
+
+.ant-input,
+.ant-input-affix-wrapper,
+.ant-input-number,
+.ant-select-selector,
+.ant-picker {
+  border-radius: var(--ng-radius-sm) !important;
+}
+
+@media (max-width: 960px) {
+  .ng-auth-page {
+    grid-template-columns: 1fr;
+  }
+
+  .ng-auth-hero {
+    display: none;
+  }
+}

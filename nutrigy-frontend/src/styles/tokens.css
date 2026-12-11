@@ -1,0 +1,46 @@
+:root {
+  /* Nutrigy Brand Palette */
+  --ng-primary: #059669;
+  --ng-primary-bright: #10b981;
+  --ng-primary-dark: #047857;
+  --ng-primary-soft: rgba(16, 185, 129, 0.12);
+  --ng-primary-glow: rgba(16, 185, 129, 0.28);
+
+  --ng-obsidian: #071914;
+  --ng-obsidian-2: #0d2b22;
+  --ng-slate-900: #0f172a;
+  --ng-slate-700: #334155;
+  --ng-slate-500: #64748b;
+  --ng-slate-400: #94a3b8;
+  --ng-border: #e2ece7;
+  --ng-border-strong: #cbe0d5;
+
+  /* Surfaces */
+  --ng-bg: #f4f9f6;
+  --ng-surface: #ffffff;
+  --ng-surface-glass: rgba(255, 255, 255, 0.86);
+  --ng-surface-muted: #eef6f1;
+
+  /* Macro & Nutrient Accents */
+  --ng-kcal: #f59e0b;
+  --ng-protein: #10b981;
+  --ng-carbs: #3b82f6;
+  --ng-fats: #f43f5e;
+  --ng-fiber: #14b8a6;
+
+  /* Typography */
+  --ng-font-display: "Outfit", system-ui, -apple-system, sans-serif;
+  --ng-font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --ng-font-mono: "JetBrains Mono", monospace;
+
+  /* Radii & Shadows */
+  --ng-radius-sm: 10px;
+  --ng-radius-md: 16px;
+  --ng-radius-lg: 22px;
+  --ng-radius-xl: 28px;
+
+  --ng-shadow-sm: 0 2px 8px rgba(7, 25, 20, 0.04);
+  --ng-shadow-md: 0 10px 30px -8px rgba(7, 25, 20, 0.08);
+  --ng-shadow-lg: 0 22px 48px -12px rgba(7, 25, 20, 0.14);
+  --ng-shadow-emerald: 0 12px 28px -8px rgba(5, 150, 105, 0.35);
+}
