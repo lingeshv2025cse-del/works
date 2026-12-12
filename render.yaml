@@ -1,0 +1,30 @@
+services:
+  - type: web
+    name: nutrigy-backend
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: MONGO_URI
+        sync: false
+      - key: secret_key
+        sync: false
+
+  - type: web
+    name: nutrigy-frontend
+    runtime: static
+    rootDir: nutrigy-frontend
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: VITE_API_BASE_URL
+        fromService:
+          type: web
+          name: nutrigy-backend
+          property: host

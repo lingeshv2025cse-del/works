@@ -5,10 +5,15 @@
   "license": "ISC",
   "author": "lingesh",
   "type": "commonjs",
-  "main": "index.js",
+  "main": "server.js",
+  "engines": {
+    "node": ">=18"
+  },
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "nodemon server.js"
+    "dev": "nodemon server.js",
+    "build": "npm --prefix nutrigy-frontend install && npm --prefix nutrigy-frontend run build",
+    "start": "node server.js"
   },
   "dependencies": {
     "bcrypt": "^6.0.0",

@@ -1,5 +1,14 @@
-export const API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL?.replace(/\/+$/, "") || "http://localhost:3000";
+const rawConfiguredUrl = import.meta.env.VITE_API_BASE_URL?.trim().replace(/\/+$/, "");
+const configuredApiUrl = rawConfiguredUrl
+  ? /^https?:\/\//i.test(rawConfiguredUrl)
+    ? rawConfiguredUrl
+    : `https://${rawConfiguredUrl}`
+  : "";
+const isLocalHost =
+  typeof window !== "undefined" &&
+  (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1");
+
+export const API_BASE_URL = configuredApiUrl || (isLocalHost ? "http://localhost:3000" : "");
 
 const TOKEN_STORAGE_KEY = "nutrigy_auth_token";
 
@@ -52,6 +61,15 @@ export async function apiRequest(path, options = {}) {
 
   const contentType = response.headers.get("content-type") || "";
   const rawText = await response.text();
+
+  if (contentType.includes("text/html") && path.startsWith("/api")) {
+    const err = new Error(
+      "API returned HTML instead of JSON. Set VITE_API_BASE_URL to your Render backend URL and redeploy the frontend."
+    );
+    err.status = response.status;
+    throw err;
+  }
+
   let parsedData = rawText;
 
   if (contentType.includes("application/json")) {

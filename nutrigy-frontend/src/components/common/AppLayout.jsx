@@ -114,7 +114,7 @@ export default function AppLayout({ children }) {
           </Text>
         </div>
         <Text className="ng-mono" style={{ color: "#94a3b8", fontSize: 11 }}>
-          {API_BASE_URL}
+          {API_BASE_URL || (typeof window !== "undefined" ? window.location.origin : "Same-Origin API")}
         </Text>
       </div>
     </div>
